@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Tempo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="tag">Organização pessoal</span>
+      <h1>Gestão de Tempo</h1>
+      <p>
+        Organize suas tarefas, calcule o tempo planejado e tenha mais clareza sobre sua rotina.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Adicionar tarefa</h2>
+
+      <form id="taskForm" class="form">
+        <input
+          type="text"
+          id="taskName"
+          placeholder="Nome da tarefa"
+          required
+        />
+
+        <input
+          type="number"
+          id="taskTime"
+          placeholder="Tempo em minutos"
+          min="1"
+          required
+        />
+
+        <select id="taskPriority" required>
+          <option value="">Prioridade</option>
+          <option value="Alta">Alta</option>
+          <option value="Média">Média</option>
+          <option value="Baixa">Baixa</option>
+        </select>
+
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="summary">
+      <div class="summary-card">
+        <span>Total planejado</span>
+        <strong id="totalTime">0h 0min</strong>
+      </div>
+
+      <div class="summary-card">
+        <span>Tarefas</span>
+        <strong id="taskCount">0</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Minhas tarefas</h2>
+        <button id="clearBtn" class="secondary-btn">Limpar tudo</button>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+
+      <p id="emptyMessage" class="empty">
+        Nenhuma tarefa adicionada ainda.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
