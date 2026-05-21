@@ -1,5 +1,6 @@
-const STORAGE_KEY = 'gestao-de-tempo-tarefas';
+const STORAGE_KEY = 'timeflow-tasks';
 
+// DOM Elements
 const form = document.getElementById('taskForm');
 const taskNameInput = document.getElementById('taskName');
 const taskTimeInput = document.getElementById('taskTime');
@@ -10,38 +11,68 @@ const taskCountEl = document.getElementById('taskCount');
 const emptyMessage = document.getElementById('emptyMessage');
 const clearBtn = document.getElementById('clearBtn');
 
-let tasks = carregarTarefas();
+let tasks = loadTasks();
 
-function carregarTarefas() {
+/**
+ * Load tasks from localStorage
+ * @returns {Array} Array of task objects
+ */
+function loadTasks() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  } catch {
+  } catch (error) {
+    console.error('Erro ao carregar tarefas:', error);
     return [];
   }
 }
 
-function salvarTarefas() {
+/**
+ * Save tasks to localStorage
+ */
+function saveTasks() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
 
-function formatarTempo(minutos) {
-  const h = Math.floor(minutos / 60);
-  const min = minutos % 60;
-  return `${h}h ${min}min`;
+/**
+ * Format minutes to "Xh Ymin" format
+ * @param {number} minutes - Total minutes to format
+ * @returns {string} Formatted time string
+ */
+function formatTime(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return `${hours}h ${mins}min`;
 }
 
-function atualizarResumo() {
-  const total = tasks.reduce((acc, t) => acc + t.tempo, 0);
-  totalTimeEl.textContent = formatarTempo(total);
+/**
+ * Update summary stats (total time and task count)
+ */
+function updateSummary() {
+  const total = tasks.reduce((acc, task) => acc + task.time, 0);
+  totalTimeEl.textContent = formatTime(total);
   taskCountEl.textContent = tasks.length;
 }
 
-function renderizarTarefas() {
+/**
+ * Escape HTML to prevent XSS attacks
+ * @param {string} str - String to escape
+ * @returns {string} Escaped HTML string
+ */
+function escapeHTML(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/**
+ * Render all tasks in the task list
+ */
+function renderTasks() {
   taskList.innerHTML = '';
 
   if (tasks.length === 0) {
     emptyMessage.style.display = 'block';
-    atualizarResumo();
+    updateSummary();
     return;
   }
 
@@ -54,10 +85,10 @@ function renderizarTarefas() {
     li.innerHTML = `
       <div class="task-info">
         <h3>
-          ${escapeHTML(task.nome)}
-          <span class="priority ${task.prioridade}">${task.prioridade}</span>
+          ${escapeHTML(task.name)}
+          <span class="priority ${task.priority}">${task.priority}</span>
         </h3>
-        <p>${task.tempo} minuto${task.tempo !== 1 ? 's' : ''}</p>
+        <p>${task.time} minuto${task.time !== 1 ? 's' : ''}</p>
       </div>
       <button class="remove-btn" data-index="${index}" aria-label="Remover tarefa">Remover</button>
     `;
@@ -65,52 +96,47 @@ function renderizarTarefas() {
     taskList.appendChild(li);
   });
 
-  atualizarResumo();
+  updateSummary();
 }
 
-function escapeHTML(str) {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
+// Event: Add new task
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
-  const nome = taskNameInput.value.trim();
-  const tempo = parseInt(taskTimeInput.value, 10);
-  const prioridade = taskPrioritySelect.value;
+  const name = taskNameInput.value.trim();
+  const time = parseInt(taskTimeInput.value, 10);
+  const priority = taskPrioritySelect.value;
 
-  if (!nome || !tempo || tempo < 1 || !prioridade) return;
+  if (!name || !time || time < 1 || !priority) return;
 
-  tasks.push({ nome, tempo, prioridade });
-  salvarTarefas();
-  renderizarTarefas();
+  tasks.push({ name, time, priority });
+  saveTasks();
+  renderTasks();
 
   form.reset();
   taskNameInput.focus();
 });
 
+// Event: Remove individual task
 taskList.addEventListener('click', (e) => {
   const btn = e.target.closest('.remove-btn');
   if (!btn) return;
 
   const index = parseInt(btn.dataset.index, 10);
   tasks.splice(index, 1);
-  salvarTarefas();
-  renderizarTarefas();
+  saveTasks();
+  renderTasks();
 });
 
+// Event: Clear all tasks
 clearBtn.addEventListener('click', () => {
   if (tasks.length === 0) return;
   if (!confirm('Deseja remover todas as tarefas?')) return;
 
   tasks = [];
-  salvarTarefas();
-  renderizarTarefas();
+  saveTasks();
+  renderTasks();
 });
 
-renderizarTarefas();
+// Initial render on page load
+renderTasks();

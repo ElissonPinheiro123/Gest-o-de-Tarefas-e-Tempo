@@ -1,53 +1,65 @@
-# Gestão de Tempo
+# Timeflow
 
-Uma página web simples, moderna e responsiva para organização de tarefas e gestão de tempo pessoal.
-
-🔗 **[Acesse o projeto ao vivo](https://seu-usuario.github.io/gestao-de-tempo)**
-
----
+Aplicação web para controle preciso de tempo em suas atividades importantes. Organize tarefas com prioridades, calcule tempo total planejado e mantenha clareza sobre sua rotina.
 
 ## Funcionalidades
 
-- **Adicionar tarefas** com nome, tempo estimado e prioridade
-- **Prioridades** classificadas em Alta, Média e Baixa
-- **Cálculo automático** do tempo total planejado em horas e minutos
-- **Contador de tarefas** em tempo real
-- **Remover tarefa** individualmente
-- **Limpar tudo** com confirmação
-- **Salvamento automático** via `localStorage` — os dados persistem ao fechar o navegador
-
----
+- ✅ Adicionar tarefas com nome, tempo estimado e nível de prioridade
+- ✅ Classificação por prioridade: Alta, Média e Baixa
+- ✅ Cálculo automático do tempo total em horas e minutos
+- ✅ Contador de tarefas em tempo real
+- ✅ Remover tarefas individuais
+- ✅ Limpar todas as tarefas com confirmação
+- ✅ Salvamento automático em localStorage
+- ✅ Interface responsiva e moderna
 
 ## Tecnologias
 
-- HTML5
-- CSS3
-- JavaScript puro (sem frameworks ou dependências)
+- HTML5 (semântico)
+- CSS3 (responsivo)
+- JavaScript puro (sem dependências)
 
----
+## Como usar
 
-## Como usar localmente
+### Abrir localmente
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/seu-usuario/gestao-de-tempo.git
+   git clone https://github.com/seu-usuario/timeflow.git
    ```
 
-2. Abra o arquivo `index.html` diretamente no navegador.
+2. Abra `index.html` no navegador
 
-Não é necessário instalar nada.
+**Nenhuma instalação necessária.**
 
----
+### Com Node.js
 
-## Como publicar no GitHub Pages
+Opcionalmente, execute o servidor local:
 
-1. Faça o push do projeto para um repositório no GitHub
-2. Vá em **Settings → Pages**
-3. Em **Source**, selecione `main` e pasta raiz `/`
-4. Clique em **Save**
-5. Aguarde alguns segundos e acesse o link gerado
+```bash
+node server.js
+```
 
----
+Acesse `http://localhost:3002`
+
+## Estrutura
+
+```
+timeflow/
+├── index.html      # Estrutura da aplicação
+├── style.css       # Estilos responsivos
+├── script.js       # Lógica da aplicação
+├── server.js       # Servidor Node.js (opcional)
+└── README.md       # Documentação
+```
+
+## Dados
+
+As tarefas são salvas automaticamente no `localStorage` do navegador. Os dados persistem entre sessões.
+
+## Licença
+
+MIT
 
 ## Estrutura do projeto
 

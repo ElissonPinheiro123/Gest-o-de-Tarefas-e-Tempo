@@ -3,39 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gestão de Tempo</title>
+  <meta name="description" content="Timeflow: Controle preciso do tempo para suas atividades importantes." />
+  <title>Timeflow - Gestão de Tempo</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
     <section class="hero">
       <span class="tag">Organização pessoal</span>
-      <h1>Gestão de Tempo</h1>
+      <h1>Timeflow</h1>
       <p>
-        Organize suas tarefas, calcule o tempo planejado e tenha mais clareza sobre sua rotina.
+        Controle seu tempo de forma precisa e organizada para cada atividade importante da sua rotina.
       </p>
     </section>
 
     <section class="card">
       <h2>Adicionar tarefa</h2>
 
-      <form id="taskForm" class="form">
+      <form id="taskForm" class="form" aria-label="Formulário para adicionar nova tarefa">
         <input
           type="text"
           id="taskName"
           placeholder="Nome da tarefa"
+          aria-label="Nome da tarefa"
           required
         />
 
         <input
           type="number"
           id="taskTime"
-          placeholder="Tempo em minutos"
+          placeholder="Tempo (min)"
           min="1"
+          aria-label="Tempo em minutos"
           required
         />
 
-        <select id="taskPriority" required>
+        <select id="taskPriority" aria-label="Nível de prioridade" required>
           <option value="">Prioridade</option>
           <option value="Alta">Alta</option>
           <option value="Média">Média</option>
@@ -60,8 +63,8 @@
 
     <section class="card">
       <div class="list-header">
-        <h2>Minhas tarefas</h2>
-        <button id="clearBtn" class="secondary-btn">Limpar tudo</button>
+        <h2>Tarefas</h2>
+        <button id="clearBtn" class="secondary-btn" aria-label="Remover todas as tarefas">Limpar tudo</button>
       </div>
 
       <ul id="taskList" class="task-list"></ul>
